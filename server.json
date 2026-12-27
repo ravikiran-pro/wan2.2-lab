@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ravikiran-pro/wan22-mcp",
+  "title": "Wan 2.2-A14B MCP",
+  "description": "Standalone MCP server for Wan 2.2-A14B prompt validation, negative prompts, preflight, and clip QA.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/ravikiran-pro/wan2.2-lab",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "wan22-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

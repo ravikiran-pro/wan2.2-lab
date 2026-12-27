@@ -17,3 +17,5 @@ models/
 .codex/
 .agents/
 .playwright-mcp/
+dist/
+*.egg-info/

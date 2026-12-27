@@ -228,5 +228,9 @@ def wan22_render_clip(
     )
 
 
-if __name__ == "__main__":
+def main() -> None:
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()
