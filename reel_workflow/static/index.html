@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>wan2.2-lab</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Wan 2.2-A14B · LangGraph</p>
+        <h1>wan2.2-lab</h1>
+        <p class="lede">Open-source multi-agent video studio for 9:16 vertical and 16:9 widescreen cinema.</p>
+      </div>
+      <div class="top-actions">
+        <p id="mode" class="mode">Checking planner…</p>
+      </div>
+    </header>
+
+    <section id="list-view" class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h2>Your workflows</h2>
+          <p class="meta">Saved in this browser. Open one to return to its current step.</p>
+        </div>
+        <button id="new-workflow" type="button">New workflow</button>
+      </div>
+      <p id="list-empty" class="empty">No workflows yet. Start one with a name and a topic.</p>
+      <ul id="workflow-list" class="workflow-list"></ul>
+
+      <div id="benchmark-section" class="benchmark-section" hidden>
+        <div class="sheet-head benchmark-head">
+          <div>
+            <h2>Saved benchmark history</h2>
+            <p class="meta">Loaded directly from <code>output/benchmarks/</code> on disk — survives browser refreshes.</p>
+          </div>
+        </div>
+        <div id="benchmark-grid" class="benchmark-grid"></div>
+      </div>
+    </section>
+
+    <section id="form-view" class="sheet" hidden>
+      <div class="sheet-head">
+        <div>
+          <h2>New workflow</h2>
+          <p class="meta">The topic can be long. The shot fields tell the scene step what to film.</p>
+        </div>
+        <button id="back-to-list" class="secondary" type="button">Back to list</button>
+      </div>
+      <form id="run-form" class="shot-form">
+        <label for="workflow-name">Workflow name</label>
+        <input id="workflow-name" name="workflow-name" maxlength="80" placeholder="Airport coffee hook" required />
+
+        <label for="topic">Topic</label>
+        <textarea id="topic" name="topic" rows="5" placeholder="why airport coffee costs more" required></textarea>
+
+        <div class="field-grid">
+          <div>
+            <label for="subject">Subject</label>
+            <input id="subject" maxlength="500" placeholder="A traveler’s hand and a plain kraft cup" />
+          </div>
+          <div>
+            <label for="action">Action</label>
+            <input id="action" maxlength="500" placeholder="The hand lowers the cup and holds still" />
+          </div>
+          <div>
+            <label for="setting">Setting</label>
+            <input id="setting" maxlength="500" placeholder="Worn airport counter, one pale floor tile" />
+          </div>
+          <div>
+            <label for="shot-type">Shot type</label>
+            <input id="shot-type" maxlength="500" placeholder="Medium close-up, vertical 9:16" />
+          </div>
+          <div>
+            <label for="camera-move">Camera move</label>
+            <input id="camera-move" maxlength="500" placeholder="Slow push in, cup stays centered" />
+          </div>
+          <div>
+            <label for="lighting">Lighting</label>
+            <input id="lighting" maxlength="500" placeholder="Warm practical light from the window" />
+          </div>
+          <div>
+            <label for="style">Style</label>
+            <input id="style" maxlength="500" placeholder="Natural color, shallow depth of field" />
+          </div>
+          <div>
+            <label for="avoid">Leave out</label>
+            <input id="avoid" maxlength="500" placeholder="Readable text, logos, extra cuts" />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label for="planner">Story planner</label>
+          <select id="planner">
+            <option value="grok">Grok · research and script</option>
+            <option value="modal_fiction">Modal compute · original fiction and cast voices</option>
+          </select>
+        </div>
+        <label for="seconds">Length <span id="seconds-label">40s</span></label>
+        <input id="seconds" name="seconds" type="range" min="15" max="120" value="40" />
+
+        <label class="check">
+          <input id="images" name="images" type="checkbox" />
+          Generate Grok stills during planning
+        </label>
+
+        <button id="run" type="submit">Start workflow</button>
+        <p id="form-error" class="error" hidden></p>
+      </form>
+    </section>
+
+    <main id="run-view" class="layout" hidden>
+      <section class="panel input-panel">
+        <button id="run-back" class="secondary" type="button">Back to list</button>
+        <h2 id="run-name">Workflow</h2>
+        <p id="run-topic" class="meta"></p>
+        <div class="run-actions">
+          <button id="pause-run" class="secondary" type="button">Pause</button>
+          <button id="stop-run" class="secondary" type="button">Stop</button>
+          <button id="cancel-run" class="secondary" type="button">Cancel</button>
+          <button id="resume-run" type="button" hidden>Resume</button>
+          <button id="restart-run" type="button" hidden>Restart</button>
+          <button id="edit-run" class="secondary" type="button">Edit &amp; restart</button>
+        </div>
+        <p id="form-error-run" class="error" hidden></p>
+        <p class="hint">Pause, stop, and cancel finish the current step, then keep what is already done.</p>
+      </section>
+
+      <section class="panel graph-panel" aria-live="polite">
+        <div class="panel-head">
+          <h2>Graph</h2>
+          <p id="status-line">Waiting for a topic.</p>
+          <p id="run-timing" class="run-timing">No run yet.</p>
+        </div>
+        <ol id="graph" class="graph"></ol>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-head">
+          <h2>Review</h2>
+          <p id="package-line">No package yet.</p>
+        </div>
+        <div id="empty" class="empty">
+          <p>The spoken script and scene sheet will land here after the graph finishes.</p>
+        </div>
+        <div id="results" hidden>
+          <article id="bible-section" hidden>
+            <details>
+              <summary><strong>Creative Bible</strong> <span id="bible-summary" class="meta"></span></summary>
+              <textarea id="bible-json" class="bible-json" rows="10" spellcheck="false"></textarea>
+              <div class="inline-actions">
+                <button id="save-bible" class="secondary" type="button">Save Creative Bible</button>
+                <span id="bible-status" class="hint"></span>
+              </div>
+            </details>
+          </article>
+          <article>
+            <h3 id="script-title">Script</h3>
+            <p id="script-hook" class="meta"></p>
+            <ol id="script-lines"></ol>
+          </article>
+          <article id="audio-section" hidden>
+            <h3>Voiceover, ambience &amp; captions</h3>
+            <div class="video-controls">
+              <label for="audio-provider" class="sr-only">TTS Engine</label>
+              <select id="audio-provider">
+                <option value="qwen3_tts" selected>Qwen3-TTS 1.7B (Modal · recommended)</option>
+                <option value="kokoro">Kokoro 82M (local CPU · free)</option>
+              </select>
+              <label for="audio-voice" class="sr-only">Voice</label>
+              <select id="audio-voice">
+                <option value="Ryan" selected>Ryan · Qwen3 documentary male</option>
+                <option value="Serena">Serena · Qwen3 warm female</option>
+                <option value="bm_george">bm_george · Kokoro calm British male</option>
+                <option value="bm_fable">bm_fable · Kokoro warm British male</option>
+                <option value="am_michael">am_michael · Kokoro clear American male</option>
+                <option value="am_fenrir">am_fenrir · Kokoro deep American male</option>
+                <option value="af_heart">af_heart · Kokoro rich warm female</option>
+                <option value="af_bella">af_bella · Kokoro crisp engaging female</option>
+                <option value="bf_emma">bf_emma · Kokoro measured British female</option>
+              </select>
+              <label for="audio-ambience" class="sr-only">Ambience</label>
+              <select id="audio-ambience">
+                <option value="auto" selected>Ambience: Auto-detect</option>
+                <option value="nature_wind">Nature wind &amp; ocean</option>
+                <option value="space_drone">Space cosmic drone</option>
+                <option value="rain_warm_pad">Rain + warm pad</option>
+                <option value="rain_night">Night rain</option>
+                <option value="none">No ambience</option>
+              </select>
+              <label for="audio-speed" class="speed-label">Speed <span id="audio-speed-label">0.95×</span></label>
+              <input id="audio-speed" type="range" min="0.80" max="1.25" step="0.05" value="0.95" />
+              <button id="generate-audio" class="secondary" type="button">Generate voiceover</button>
+            </div>
+            <p id="audio-status" class="hint"></p>
+            <p id="audio-error" class="error" hidden></p>
+            <div id="audio-player-wrap" hidden>
+              <audio id="audio-player" class="audio-player" controls></audio>
+              <p class="video-links">
+                <a id="audio-download" download="voiceover.wav">Download voiceover.wav</a>
+                <a id="captions-download" download="captions.ass" hidden>Download captions.ass</a>
+              </p>
+            </div>
+          </article>
+          <article>
+            <h3>Scenes</h3>
+            <div id="keyframe-actions" class="inline-actions" hidden>
+              <button id="generate-keyframes" class="secondary" type="button">Generate consistent keyframes (Modal Qwen)</button>
+              <span id="keyframe-status" class="hint"></span>
+            </div>
+            <div id="stills-wrap" hidden>
+              <h4>Stills / Keyframes</h4>
+              <div id="stills-grid" class="stills-grid"></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Sec</th>
+                    <th>Voiceover</th>
+                    <th>On screen</th>
+                  </tr>
+                </thead>
+                <tbody id="scene-rows"></tbody>
+              </table>
+            </div>
+            <ol id="video-prompts" class="prompt-list"></ol>
+          </article>
+          <article>
+            <h3>Critic</h3>
+            <p id="critic-line" class="meta"></p>
+            <ul id="critic-feedback"></ul>
+          </article>
+          <article id="video-section" hidden>
+            <h3>Video generation</h3>
+            <p id="video-status" class="meta">Ready to generate video.</p>
+            <div class="video-controls">
+              <label for="video-provider" class="sr-only">Provider</label>
+              <select id="video-provider">
+                <option value="modal:h100_a14b_fast" selected>Modal H100 · Wan2.2-A14B (balanced 8-step · recommended)</option>
+                <option value="modal:h100_a14b_20step">Modal H100 · Wan2.2-A14B (20-step no-LoRA · max motion)</option>
+                <option value="modal:a100_a14b">Modal A100-80GB · Wan2.2-A14B (official 40-step gold)</option>
+                <option value="modal:l4_5b">Modal L4/A10 · Wan2.2-5B (legacy draft only)</option>
+                <option value="kaggle">Kaggle T4 · Wan2.2-5B (free legacy draft)</option>
+              </select>
+              <label for="video-aspect" class="sr-only">Aspect ratio</label>
+              <select id="video-aspect">
+                <option value="9:16" selected>9:16 Vertical (Shorts/Reels · 704×1280 → 1408×2560)</option>
+                <option value="16:9">16:9 Full-screen (YouTube/2K · 1280×720 → 2560×1440)</option>
+              </select>
+              <label for="video-mode" class="sr-only">Mode</label>
+              <select id="video-mode">
+                <option value="t2v">Text-to-video (T2V-A14B · nature/space/b-roll)</option>
+                <option value="i2v" selected>Image-to-video (I2V-A14B · use stills)</option>
+              </select>
+              <button id="generate-video" type="button">Generate video</button>
+            </div>
+            <label class="check chain-check">
+              <input id="video-upscale" type="checkbox" checked />
+              FlashVSR v1.1 2× upscale (1408×2560 vertical / 2560×1440 2K widescreen)
+            </label>
+            <label class="check chain-check">
+              <input id="video-rife" type="checkbox" checked />
+              Practical-RIFE optical-flow interpolation (16 → 24fps)
+            </label>
+            <label class="check chain-check">
+              <input id="video-colormatch" type="checkbox" checked />
+              Conditional ColorMatch across cuts (when luminance Δ &gt; 4.0)
+            </label>
+            <label class="check chain-check">
+              <input id="video-chain" type="checkbox" />
+              Last-frame chaining (leave unchecked when using stills — chaining overrides scene-02+ stills)
+            </label>
+            <p id="video-setup-hint" class="hint" hidden></p>
+            <p id="video-error" class="error" hidden></p>
+            <p id="video-meta" class="hint" hidden></p>
+            <div id="video-player-wrap" hidden>
+              <video id="video-player" class="video-player" controls playsinline></video>
+              <p class="video-links">
+                <a id="video-download" download="final.mp4">Download final.mp4</a>
+                <a id="video-download-clean" download="final_clean.mp4" hidden>Download clean master</a>
+              </p>
+            </div>
+            <ul id="video-clips" class="video-clips" hidden></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

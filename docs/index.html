@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>wan2.2-lab — Open-Source Wan 2.2-A14B Video Lab, MCP Server &amp; Agent Skill</title>
+  <meta name="description" content="Open-source (Apache-2.0) multi-agent AI video lab, standalone MCP server, and reusable agent skill for Alibaba Wan 2.2-A14B (T2V/I2V, Modal H100/A100, FlashVSR 2K, Practical-RIFE 24fps, Qwen3-TTS)." />
+  <meta property="og:title" content="wan2.2-lab — Open Wan 2.2-A14B Video Lab · MCP · Skill" />
+  <meta property="og:description" content="Verified Wan 2.2-A14B benchmark films, standalone MCP server, reusable agent skill, and multi-agent web studio." />
+  <meta property="og:image" content="assets/hero-banner.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>wan2.2-lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#demos">Demos</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#install" class="nav-hide-sm">Skill &amp; MCP</a>
+        <a href="#setup" class="nav-hide-sm">GPU Setup</a>
+        <a href="#lessons" class="nav-hide-sm">Lessons</a>
+        <a class="nav-cta" href="https://github.com/ravikiran-pro/wan2.2-lab" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="border-top: none;">
+      <div class="wrap">
+        <div class="hero-banner">
+          <img src="assets/hero-banner.jpg" alt="wan2.2-lab — Open Wan 2.2-A14B Video Lab, MCP Server, and Agent Skill" />
+        </div>
+
+        <div class="hero-meta">
+          <span class="pill pill-amber">Apache-2.0 Open Source</span>
+          <span class="pill pill-cyan">Wan 2.2-A14B (T2V + I2V)</span>
+          <span class="pill pill-green">Top Score 8.97 / 10</span>
+          <span class="pill">33 / 33 Unit Tests Passing</span>
+        </div>
+
+        <h1>Open-source video lab, MCP server, and agent skill for Wan 2.2-A14B.</h1>
+        <p class="lead">
+          Pair a FastAPI web UI and LangGraph planning agents with Modal serverless GPUs, Qwen-Image-Edit character anchors,
+          FlashVSR v1.1 2&times; upscaling, Practical-RIFE 24fps interpolation, Qwen3-TTS narration, and verbatim RMS-aligned captions.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#demos">Watch benchmark films</a>
+          <a class="btn" href="#install">Install skill &amp; MCP</a>
+          <a class="btn" href="https://github.com/ravikiran-pro/wan2.2-lab/releases/tag/v1.0.0" target="_blank" rel="noopener">Release v1.0.0</a>
+          <a class="btn" href="https://github.com/ravikiran-pro/wan2.2-lab" target="_blank" rel="noopener">View source</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Verified Release Assets</div>
+          <h2>Watch end-to-end benchmark films</h2>
+          <p class="sec-sub">
+            Streamed directly from the <a href="https://github.com/ravikiran-pro/wan2.2-lab/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 GitHub Release</a>.
+            Every video includes verified loud stereo AAC audio and burned-in verbatim captions.
+          </p>
+        </div>
+
+        <article class="card demo-featured">
+          <div class="video-shell">
+            <video controls preload="none" playsinline poster="assets/poster_return.jpg" src="https://github.com/ravikiran-pro/wan2.2-lab/releases/download/v1.0.0/return_60s_v1_web.mp4"></video>
+          </div>
+          <div class="demo-body">
+            <div class="demo-top">
+              <h3 class="demo-title">RETURN — Somewhere in the Universe (16:9 Widescreen)</h3>
+              <span class="score-badge">8.97 / 10 &middot; Approved</span>
+            </div>
+            <p class="demo-desc">
+              12-shot visual poem combining 8 pure <code>T2V-A14B</code> cosmic/nature/city shots with 4 anchored <code>I2V-A14B</code> dusk window shots,
+              <code>Qwen3-TTS Ryan</code> narration, ducked procedural <code>space_drone</code> ambience, and a post-rendered <code>3.6s</code> end card.
+            </p>
+            <div class="spec-row">
+              <span><strong>Stream:</strong> 720p faststart (9.6 MB)</span>
+              <span><strong>Master:</strong> 1920&times;1080 @ 24fps, 64.5s</span>
+              <span><strong>Audio:</strong> -19.7 dB / -1.0 dB peak</span>
+              <span><strong>Seam S08&rarr;S09:</strong> &Delta; = 0.40</span>
+              <span><a href="https://github.com/ravikiran-pro/wan2.2-lab/releases/download/v1.0.0/return_60s_v1_final.mp4" target="_blank" rel="noopener">Download 1080p master (54 MB)</a></span>
+            </div>
+          </div>
+        </article>
+
+        <div class="demo-grid">
+          <article class="card">
+            <div class="video-shell portrait">
+              <video controls preload="none" playsinline poster="assets/poster_romantic.jpg" src="https://github.com/ravikiran-pro/wan2.2-lab/releases/download/v1.0.0/romantic_60s_v1_web.mp4"></video>
+            </div>
+            <div class="demo-body">
+              <div class="demo-top">
+                <h3 class="demo-title">romantic_60s_v1 (9:16 2K)</h3>
+                <span class="score-badge">8.81 / 10</span>
+              </div>
+              <p class="demo-desc">
+                12&times;5s forced <code>I2V-A14B</code> with <code>Qwen-Image-Edit</code> master anchor, full <code>FlashVSR v1.1</code> 2&times; upscale, and lossless raw-PNG chain continuation.
+              </p>
+              <div class="spec-row">
+                <span><strong>Stream:</strong> 720p (7.5 MB)</span>
+                <span><strong>Master:</strong> 1408&times;2560, 57.5s</span>
+                <span><strong>Cost:</strong> $3.23</span>
+                <span><a href="https://github.com/ravikiran-pro/wan2.2-lab/releases/download/v1.0.0/romantic_60s_v1_final.mp4" target="_blank" rel="noopener">Download 2K master (76 MB)</a></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="video-shell portrait">
+              <video controls preload="none" playsinline poster="assets/poster_cyberpunk.jpg" src="https://github.com/ravikiran-pro/wan2.2-lab/releases/download/v1.0.0/cyberpunk_20s_v2_web.mp4"></video>
+            </div>
+            <div class="demo-body">
+              <div class="demo-top">
+                <h3 class="demo-title">cyberpunk_20s_v2 (9:16 2K)</h3>
+                <span class="score-badge">8.52 / 10</span>
+              </div>
+              <p class="demo-desc">
+                4&times;5s mixed <code>I2V/T2V-A14B</code> neon rain alley benchmark. Native 5s cadence + <code>FlashVSR v1.1</code> lifted motion +126% over <code>v1</code>.
+              </p>
+              <div class="spec-row">
+                <span><strong>Stream:</strong> 720p (3.4 MB)</span>
+                <span><strong>Master:</strong> 1408&times;2560, 19.2s</span>
+                <span><strong>Cost:</strong> $1.39</span>
+                <span><a href="https://github.com/ravikiran-pro/wan2.2-lab/releases/download/v1.0.0/cyberpunk_20s_v2_final.mp4" target="_blank" rel="noopener">Download 2K master (34 MB)</a></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Measured vs. Subjective</div>
+          <h2>Reproducible benchmark progression</h2>
+          <p class="sec-sub">
+            Runtime, estimated GPU spend, motion delta, seam delta, and black/frozen frame ratios are measured automatically.
+            Review scores (0&ndash;10) are kept strictly separate in <code>output/benchmarks/registry.json</code>.
+          </p>
+        </div>
+
+        <div class="card chart-card">
+          <img src="assets/benchmarks-chart.png" alt="wan2.2-lab Verified Pipeline Benchmarks Chart" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Profile</th>
+                <th>Output</th>
+                <th class="num">Clips OK</th>
+                <th class="num">Motion &Delta;</th>
+                <th class="num">Est. Cost</th>
+                <th class="num">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>return_60s_v1</code></td>
+                <td>16:9 hybrid (<code>8 T2V + 4 I2V</code>), <code>S01&ndash;S02 FlashVSR/RIFE</code>, local 1080p24</td>
+                <td><code>1920&times;1080 @ 24fps</code>, 64.5s</td>
+                <td class="num">12 / 12</td>
+                <td class="num">2.31</td>
+                <td class="num">$0.225 post*</td>
+                <td class="num"><strong>8.97</strong></td>
+              </tr>
+              <tr>
+                <td><code>romantic_60s_v1</code></td>
+                <td>Forced <code>I2V-A14B</code> (<code>balanced_8step</code>), <code>FlashVSR</code>, <code>RIFE</code></td>
+                <td><code>1408&times;2560 @ 24fps</code>, 57.5s</td>
+                <td class="num">12 / 12</td>
+                <td class="num">1.65</td>
+                <td class="num">$3.23</td>
+                <td class="num"><strong>8.81</strong></td>
+              </tr>
+              <tr>
+                <td><code>cyberpunk_20s_v2</code></td>
+                <td>Mixed <code>I2V/T2V-A14B</code>, <code>FlashVSR</code>, <code>RIFE</code>, <code>atempo</code></td>
+                <td><code>1408&times;2560 @ 24fps</code>, 19.2s</td>
+                <td class="num">4 / 4</td>
+                <td class="num">3.25</td>
+                <td class="num">$1.39</td>
+                <td class="num"><strong>8.52</strong></td>
+              </tr>
+              <tr>
+                <td><code>cyberpunk_20s_v1</code></td>
+                <td>6&times;3s <code>I2V-A14B</code>, <code>RIFE</code>, <code>CustomVoice</code></td>
+                <td><code>704&times;1280 @ 24fps</code>, 19.0s</td>
+                <td class="num">6 / 6</td>
+                <td class="num">1.44</td>
+                <td class="num">$1.02</td>
+                <td class="num">7.84</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">
+          *<code>return_60s_v1</code> raw UI pass was not auto-instrumented; post-finish stopped after <code>S01&ndash;S02</code> <code>FlashVSR v1.1</code> (<code>$0.225</code>) and finished <code>S03&ndash;S12</code> locally at <code>1920&times;1080@24fps</code> (<code>$0.00</code>).
+        </p>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Standalone &amp; App-Agnostic</div>
+          <h2>Install the <code>wan22</code> skill &amp; MCP server</h2>
+          <p class="sec-sub">
+            Both <code>skills/wan22/</code> and <code>reel_workflow/wan22_mcp.py</code> work standalone with no dependency on the web app, <code>.env</code>, or Modal credentials.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <div class="card code-card">
+            <div class="code-head">
+              <h3>Agent Skill (Claude Code, Cursor, Codex, Antigravity)</h3>
+              <button class="copy-btn" type="button" data-copy="cmd-skill">Copy</button>
+            </div>
+            <pre id="cmd-skill"><code># Install via skills CLI
+npx -y skills add ravikiran-pro/wan2.2-lab --skill wan22
+
+# Or copy directly with git sparse-checkout
+git clone --depth 1 --filter=blob:none --sparse \
+  https://github.com/ravikiran-pro/wan2.2-lab.git /tmp/wan22-skill
+cd /tmp/wan22-skill &amp;&amp; git sparse-checkout set skills/wan22
+cp -r skills/wan22 ~/.agents/skills/wan22</code></pre>
+          </div>
+
+          <div class="card code-card">
+            <div class="code-head">
+              <h3>MCP stdio Configuration (7 Tools)</h3>
+              <button class="copy-btn" type="button" data-copy="cmd-mcp">Copy</button>
+            </div>
+            <pre id="cmd-mcp"><code>{
+  "mcpServers": {
+    "wan22": {
+      "command": "/path/to/wan2.2-lab/.venv/bin/python",
+      "args": ["/path/to/wan2.2-lab/reel_workflow/wan22_mcp.py"]
+    }
+  }
+}</code></pre>
+            <p class="footnote" style="margin-top: 10px;">
+              Tools: <code>wan22_get_skill</code>, <code>wan22_validate_prompt</code>, <code>wan22_build_i2v_prompt</code>,
+              <code>wan22_compose_negative</code>, <code>wan22_preflight_spec</code>, <code>wan22_inspect_clip</code>, optional <code>wan22_render_clip</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Run Locally + Cloud GPUs</div>
+          <h2>Quickstart &amp; GPU backends</h2>
+          <p class="sec-sub">Python 3.11+, <code>ffmpeg</code>, and an optional <code>XAI_API_KEY</code> (pass <code>--offline</code> for key-free smoke tests).</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="tab-modal">Modal (recommended)</button>
+          <button class="tab-btn" type="button" data-tab="tab-local">Local Studio UI</button>
+          <button class="tab-btn" type="button" data-tab="tab-kaggle">Kaggle (free 2&times;T4)</button>
+          <button class="tab-btn" type="button" data-tab="tab-hf">Hugging Face</button>
+        </div>
+
+        <div class="card code-card tab-panel active" id="tab-modal">
+          <div class="code-head">
+            <h3>Deploy serverless H100 / A100-80GB / L4 workers</h3>
+            <button class="copy-btn" type="button" data-copy="cmd-modal">Copy</button>
+          </div>
+          <pre id="cmd-modal"><code>.venv/bin/modal setup
+.venv/bin/modal deploy modal_app/wan_video.py    # T2V-A14B &amp; I2V-A14B
+.venv/bin/modal deploy modal_app/image_gen.py    # Qwen-Image-Edit keyframes
+.venv/bin/modal deploy modal_app/post_finish.py  # FlashVSR v1.1 + Practical-RIFE + ColorMatch
+.venv/bin/modal deploy modal_app/tts_qwen.py     # Qwen3-TTS 1.7B CustomVoice</code></pre>
+        </div>
+
+        <div class="card code-card tab-panel" id="tab-local">
+          <div class="code-head">
+            <h3>Clone and launch Studio UI on port 4317</h3>
+            <button class="copy-btn" type="button" data-copy="cmd-local">Copy</button>
+          </div>
+          <pre id="cmd-local"><code>git clone https://github.com/ravikiran-pro/wan2.2-lab.git
+cd wan2.2-lab
+./scripts/setup-reels.sh
+cp .env.example .env  # add XAI_API_KEY
+./scripts/studio.sh   # http://127.0.0.1:4317</code></pre>
+        </div>
+
+        <div class="card code-card tab-panel" id="tab-kaggle">
+          <div class="code-head">
+            <h3>Free Kaggle 2&times;T4 legacy Wan 2.2-5B drafts</h3>
+            <button class="copy-btn" type="button" data-copy="cmd-kaggle">Copy</button>
+          </div>
+          <pre id="cmd-kaggle"><code>export KAGGLE_API_TOKEN=your-token
+kaggle quota
+# In Studio UI: choose "Kaggle T4 · Wan2.2-5B (free legacy draft)"</code></pre>
+        </div>
+
+        <div class="card code-card tab-panel" id="tab-hf">
+          <div class="code-head">
+            <h3>Public Apache-2.0 / MIT runtime weights on Hugging Face</h3>
+            <button class="copy-btn" type="button" data-copy="cmd-hf">Copy</button>
+          </div>
+          <pre id="cmd-hf"><code>export HF_TOKEN=hf_xxx
+# Wan-AI/Wan2.2-T2V-A14B-Diffusers · Wan-AI/Wan2.2-I2V-A14B-Diffusers
+# lightx2v/Wan2.2-Distill-Loras · Qwen/Qwen-Image-Edit
+# JunhaoZhuang/FlashVSR-v1.1 · MonsterMMORPG/Practical-RIFE · Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Engineering &amp; Field Notes</div>
+          <h2>Pipeline architecture &amp; hard-won lessons</h2>
+        </div>
+
+        <div class="pipeline">
+          <div class="stage">
+            <div class="stage-num">01</div>
+            <div class="stage-name">Plan &amp; Critique</div>
+            <p class="stage-desc">LangGraph intake, brief, creative bible, script &amp; critic loop.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-num">02</div>
+            <div class="stage-name">Route Modes</div>
+            <p class="stage-desc">Native 5s cadence; <code>i2v</code> for characters, <code>t2v</code> for cosmos/nature.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-num">03</div>
+            <div class="stage-name">Lock Identity</div>
+            <p class="stage-desc"><code>Qwen-Image-Edit</code> keyframes keep face, wardrobe &amp; light steady.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-num">04</div>
+            <div class="stage-name">Render &amp; Finish</div>
+            <p class="stage-desc"><code>Wan 2.2-A14B</code> + conditional ColorMatch, <code>FlashVSR</code>, <code>RIFE</code>.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-num">05</div>
+            <div class="stage-name">Video-First Audio</div>
+            <p class="stage-desc">Locked <code>CustomVoice</code> TTS, ducked stereo ambience, verbatim ASS captions.</p>
+          </div>
+        </div>
+
+        <div class="lessons">
+          <div class="lesson">
+            <h3>Never put &ldquo;title&rdquo; words in video prompts</h3>
+            <p>Phrases like &ldquo;end title&rdquo; made Wan 2.2 render garbled glyphs on <code>S12</code>. Keep positive prompts text-free and render title cards cleanly in <code>ffmpeg</code> post.</p>
+          </div>
+          <div class="lesson">
+            <h3>Infinite DoF for orbital Earth shots</h3>
+            <p>&ldquo;Shallow depth of field&rdquo; + &ldquo;city lights&rdquo; shrunk Earth into a toy globe above a skyline. Switching to &ldquo;infinite depth of field, high Earth orbit&rdquo; fixed scale immediately.</p>
+          </div>
+          <div class="lesson">
+            <h3>Zero silent ffmpeg mux drops</h3>
+            <p>Always split the voice stream with <code>asplit=2[vo_sc][vo_mix]</code>, match stereo <code>48kHz fltp</code> formats, use <code>normalize=0</code>, and fail loudly on non-zero exit.</p>
+          </div>
+          <div class="lesson">
+            <h3>Verbatim RMS-aligned captions &amp; locked voice</h3>
+            <p>Align exact script tokens to per-scene RMS active-speech windows instead of raw Whisper transcripts, and lock one <code>CustomVoice</code> speaker across every shot.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <h3 style="margin: 0 0 8px; font-size: 1rem;">Known model limitations</h3>
+          <ul class="limits-list">
+            <li><code>Wan2.2-T2V-A14B</code> and <code>Wan2.2-I2V-A14B</code> generate silent video only; voiceover and ambience are mixed in post.</li>
+            <li>Simultaneous multi-speaker lip-sync in one shot is unsupported (<code>S2V-14B</code> drives one speaker per clip).</li>
+            <li>Close-up hand-to-prop interactions (chopsticks, cup handles) can occasionally morph or mirror across keyframes.</li>
+            <li><code>balanced_8step</code> LoRA lowers cost ~5&times; but softens motion compared to 20-step / 40-step non-LoRA runs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div><strong>wan2.2-lab</strong> &middot; Code licensed under Apache-2.0 &middot; Commercial-friendly permissive model weights only.</div>
+      <div>
+        <a href="https://github.com/ravikiran-pro/wan2.2-lab" target="_blank" rel="noopener">GitHub</a> &middot;
+        <a href="https://github.com/ravikiran-pro/wan2.2-lab/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a> &middot;
+        <a href="https://github.com/ravikiran-pro/wan2.2-lab/blob/main/skills/wan22/SKILL.md" target="_blank" rel="noopener">wan22 SKILL.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

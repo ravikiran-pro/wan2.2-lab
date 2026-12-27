@@ -1,0 +1,7 @@
+{
+  "dependencies": ["./"],
+  "graphs": {
+    "shorts": "./reel_workflow/studio.py:graph"
+  },
+  "env": ".env"
+}
