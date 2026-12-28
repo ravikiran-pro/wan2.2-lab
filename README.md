@@ -6,7 +6,11 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Live Demos](https://img.shields.io/badge/Demos-GitHub%20Pages-f59e0b.svg)](https://ravikiran-pro.github.io/wan2.2-lab/)
 
-Open-source (Apache-2.0) multi-agent AI video studio, standalone MCP server, and reusable agent skill for Alibaba **Wan 2.2-A14B** text-to-video (`T2V-A14B`) and image-to-video (`I2V-A14B`). Live showcase and demos: **https://ravikiran-pro.github.io/wan2.2-lab/**. It pairs a FastAPI web UI and LangGraph planning agents with Modal serverless GPUs, `FlashVSR v1.1` 2x upscaling (up to `2560x1440` 2K), `Practical-RIFE` 24fps frame interpolation, `Qwen3-TTS` narration, verbatim captions, and reproducible benchmarks.
+An experimental video studio for **Wan 2.2-A14B**. Plan a sequence of shots, generate clips from text or reference images, then add narration and captions. The project includes a FastAPI web interface, a LangGraph workflow, a standalone MCP server and a reusable agent skill.
+
+[Watch the demos](https://opensource.arkalabs.xyz/wan2.2-lab/#demos) · [Compare benchmark runs](#benchmarks) · [Contribute an experiment](#contributing)
+
+**Start without a GPU.** After setup, the offline CLI example below runs the planning workflow with fixtures. Generating new video with the main render pipeline requires GPU access and can incur charges.
 
 ## Quickstart
 
@@ -187,6 +191,14 @@ Skill modules:
 - Complex macro hand-to-prop interactions (chopsticks, passing paper cups) can occasionally morph.
 - `balanced_8step` (`LightX2V` LoRA) reduces GPU cost roughly 5x but dampens motion compared to `h100_a14b_20step` or `a100_a14b` (40 steps, no LoRA).
 - `Wan 2.2-A14B` works best on atmospheric cinema, nature/wildlife, space/cosmos, sweeping architecture, rain/fire/fog physics, stylized claymation, and product b-roll.
+
+## Contributing
+
+One open question is how to keep motion natural when one shot continues into the next. Try comparing two versions of the same transition. Start one from the previous clip’s final frame and the other from a fresh reference image. Keep the prompt, seed and render profile fixed where possible.
+
+Share a short side-by-side clip or a few frames in a [GitHub issue](https://github.com/ravikiran-pro/wan2.2-lab/issues/new). Include the model, render settings and what changed in the character’s appearance or movement. Label cost estimates separately from measured GPU time.
+
+No GPU? Try the offline quickstart and report any missing steps with your OS, Python version and the error message. Remove credentials from logs before posting.
 
 ## License
 
